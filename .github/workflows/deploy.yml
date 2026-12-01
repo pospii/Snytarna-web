@@ -23,7 +23,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          server-dir: ./www/
+          server-dir: ./www/domains/snytarna.cz/
           exclude: |
             **/.git*
             **/.git*/**
