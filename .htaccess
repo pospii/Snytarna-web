@@ -15,6 +15,11 @@ RewriteRule ^(menu|kontakt|galerie|gdpr|navstevni-rad)/?$ $1.html [L]
 
 ErrorDocument 404 /404.html
 
+# stavový soubor nasazení z GitHub Actions
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
+
 
 # cele domeny (aliasy)
 
