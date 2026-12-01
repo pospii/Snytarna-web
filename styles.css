@@ -719,6 +719,12 @@ a:hover {
     color: var(--subtext);
 }
 
+.footer-operator {
+    max-width: 640px;
+    font-size: 13px;
+    color: var(--subtext);
+}
+
 .pospi-link {
     text-decoration: none;
     font-size: 13px;

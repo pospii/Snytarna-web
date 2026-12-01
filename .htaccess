@@ -11,7 +11,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 # pretty URLs
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(menu|kontakt|galerie)/?$ $1.html [L]
+RewriteRule ^(menu|kontakt|galerie|gdpr|navstevni-rad)/?$ $1.html [L]
 
 ErrorDocument 404 /404.html
 

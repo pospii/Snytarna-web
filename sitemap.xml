@@ -26,4 +26,9 @@
     <priority>0.3</priority>
   </url>
 
+  <url>
+    <loc>https://snytarna.cz/navstevni-rad</loc>
+    <priority>0.3</priority>
+  </url>
+
 </urlset>
