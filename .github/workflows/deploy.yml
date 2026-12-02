@@ -3,10 +3,12 @@ name: Nasazení na web
 on:
   push:
     branches: [master]
+  # u pull requestu proběhne jen kontrola PHP, nic se nenahrává
+  pull_request:
   workflow_dispatch:
 
 concurrency:
-  group: deploy
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 
 jobs:
@@ -15,8 +17,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Kontrola PHP
+        run: find ig -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      # ID a tajný klíč aplikace Instagram (Meta for Developers) jsou v secrets IG_APP_ID a IG_APP_SECRET
+      - name: Konfigurace Instagramu
+        if: github.event_name != 'pull_request'
+        env:
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+        run: >
+          jq -n --arg app_id "$IG_APP_ID" --arg app_secret "$IG_APP_SECRET"
+          '{app_id: $app_id, app_secret: $app_secret}' > ig/private/config.json
+
       # Přihlašovací údaje k FTP na WEDOS jsou v Settings → Secrets and variables → Actions
       - name: Nahrání přes FTP
+        if: github.event_name != 'pull_request'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}

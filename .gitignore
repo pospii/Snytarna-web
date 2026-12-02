@@ -1,0 +1,5 @@
+# Instagram: config.json vzniká při nasazení, ostatní soubory vytváří PHP až na serveru
+ig/private/*.json
+ig/private/*.lock
+ig/private/*.tmp
+ig/media/
