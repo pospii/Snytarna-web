@@ -98,11 +98,6 @@
     .food-grid {
         grid-template-columns: 1fr;
     }
-
-    .social-wrap {
-        max-width: 100%;
-        border-radius: 16px;
-    }
 }
 
 @media (max-width: 680px) {
@@ -157,8 +152,9 @@
         font-size: 16px;
     }
 
-    .social-wrap {
-        max-width: 350px;
+    .ig-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
     }
 
     .footer-grid {
