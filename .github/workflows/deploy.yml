@@ -14,18 +14,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      # Přihlašovací údaje k FTP na WEDOS jsou v Settings → Secrets and variables → Actions
-      - name: Nahrání přes FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: ./www/domains/snytarna.cz/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            .claude/**
+          # celá historie kvůli datům posledních změn souborů (krok níže)
+          fetch-depth: 0
+
+      # Nahrávají se jen soubory změněné od minula (porovnává se datum),
+      # proto každý soubor dostane datum svého posledního commitu.
+      # Bez toho by se pokaždé nahrávalo všech ~650 MB fotek.
+      - name: Data souborů podle gitu
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            if [ -f "$f" ]; then touch -d "@$(git log -1 --format=%ct -- "$f")" "$f"; fi
+          done
+
+      - name: Instalace lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Web běží na VEDOS.hosting, soubory se nahrávají přes SFTP.
+      # Údaje jsou v Settings → Secrets and variables → Actions:
+      #   secrets SFTP_SERVER, SFTP_USERNAME, SFTP_PASSWORD, volitelně SFTP_PORT
+      #   variable SFTP_DIR = složka webu na serveru
+      # Bez --delete: soubory, které jsou jen na serveru, zůstanou.
+      - name: Nahrání přes SFTP
+        env:
+          SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_DIR: ${{ vars.SFTP_DIR }}
+        run: |
+          for v in SFTP_SERVER SFTP_USERNAME LFTP_PASSWORD SFTP_DIR; do
+            [ -n "${!v}" ] || { echo "::error::Chybí $v (secret nebo variable v nastavení repa)"; exit 1; }
+          done
+          lftp -c "
+            set sftp:auto-confirm yes
+            set net:timeout 30
+            set net:max-retries 3
+            open --env-password -u \"$SFTP_USERNAME\" -p ${SFTP_PORT:-22} \"sftp://$SFTP_SERVER\"
+            mirror --reverse --only-newer --no-perms --parallel=4 --verbose \
+              --exclude '^\.git' --exclude '^\.github/' --exclude '^\.claude/' \
+              ./ \"$SFTP_DIR\"
+          "
