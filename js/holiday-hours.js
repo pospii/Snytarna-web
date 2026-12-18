@@ -1,7 +1,8 @@
 // Sváteční otevírací doba.
 // Seznam níže řídí vyskakovací okno na úvodní stránce, kartu v Aktualitách a na Kontaktu
 // i stav „Dnes“ v úvodu (js/opening-hours.js). Po posledním dni se vše samo skryje.
-// Den bez "open" = zavřeno, den bez "close" = otevřeno od daného času.
+// Den bez "open" = zavřeno, den bez "close" = otevřeno od daného času,
+// "suffix" se jen připíše za čas (např. otazníky, když ještě není jisté).
 window.SNYTARNA_HOLIDAY = {
   id: "vanoce-2026",
   title: "Vánoční otevírací doba",
@@ -16,8 +17,8 @@ window.SNYTARNA_HOLIDAY = {
     { date: "2026-12-28" },
     { date: "2026-12-29", open: "16:00", close: "23:00" },
     { date: "2026-12-30", open: "16:00", close: "23:00" },
-    { date: "2026-12-31", open: "16:00", close: "22:00" },
-    { date: "2027-01-01", open: "16:00", note: "Novoroční česnečka" },
+    { date: "2026-12-31", open: "16:00", close: "22:00", suffix: " ???" },
+    { date: "2027-01-01", open: "16:00", close: "23:00", note: "Novoroční česnečka" },
     { date: "2027-01-02", open: "16:00", close: "23:00" },
   ],
 };
@@ -61,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!day.open) dd.textContent = "Zavřeno";
       else if (!day.close) dd.textContent = `od ${day.open}`;
       else dd.textContent = `${day.open} – ${day.close}`;
+      if (day.suffix) dd.textContent += day.suffix;
 
       row.append(dt, dd);
       list.appendChild(row);
