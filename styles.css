@@ -1691,3 +1691,65 @@ a:hover {
     color: var(--subtext);
     font-size: 14px;
 }
+
+/* ===== SVÁTEČNÍ OTEVÍRACÍ DOBA (js/holiday-hours.js) ===== */
+.holiday-card {
+    max-width: 860px;
+    margin: 0 auto 26px;
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    box-shadow: var(--shadow-tiny);
+}
+
+.holiday-card[hidden] {
+    display: none;
+}
+
+.contact-block .holiday-card {
+    max-width: 480px;
+    margin: 22px 0 0;
+}
+
+.holiday-card__title {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.holiday-list {
+    max-width: none;
+}
+
+.holiday-list .hours-row:last-child {
+    border-bottom: 0;
+}
+
+.holiday-list .is-past {
+    opacity: .45;
+}
+
+.holiday-list .is-today dt::after {
+    content: " · dnes";
+    color: var(--subtext);
+}
+
+.holiday-modal__content {
+    padding: 22px 22px 20px;
+}
+
+.holiday-modal__kicker {
+    margin: 0 0 4px;
+    color: var(--subtext);
+    font-weight: 600;
+}
+
+.holiday-modal .menu-modal__dialog {
+    max-height: calc(100vh - 16vh);
+    overflow-y: auto;
+}
+
+.holiday-modal__ok {
+    width: 100%;
+    margin-top: 16px;
+}

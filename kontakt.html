@@ -70,6 +70,7 @@
     <link rel="stylesheet" href="/css/responsive.css" />
     <script src="main.js" defer></script>
     <script src="js/kontakt.js" defer></script>
+    <script src="js/holiday-hours.js" defer></script>
   </head>
 
   <body>
@@ -188,6 +189,9 @@
             <p class="contact-muted">
               Pro akce mimo běžnou otevírací dobu nás kontaktujte telefonicky.
             </p>
+
+            <!-- sváteční otevírací doba z js/holiday-hours.js, mimo svátky zůstává skrytá -->
+            <div class="holiday-card" data-holiday-hours hidden></div>
           </section>
 
           <section class="contact-block" aria-labelledby="contact-info">
