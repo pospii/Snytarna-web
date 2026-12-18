@@ -30,28 +30,33 @@ jobs:
       - name: Instalace lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      # Web běží na VEDOS.hosting, soubory se nahrávají přes SFTP.
-      # Údaje jsou v Settings → Secrets and variables → Actions:
-      #   secrets SFTP_SERVER, SFTP_USERNAME, SFTP_PASSWORD, volitelně SFTP_PORT
+      # Web běží na VEDOS.hosting, soubory se nahrávají přes SFTP s přihlášením klíčem.
+      # V Settings → Secrets and variables → Actions:
+      #   secret SFTP_KEY = soukromý klíč, jehož veřejná část je přidaná ve VEDOS panelu
       #   variable SFTP_DIR = složka webu na serveru
-      # Bez --delete: soubory, které jsou jen na serveru, zůstanou.
+      # Otisk serveru je pevně daný (SHA256:G6oE5MpLDMdTPKVMsWbvQBeOqDLT3Xw7qkoEOYM85iY podle VEDOS),
+      # při jiném klíči serveru se nasazení nepřipojí.
+      # Bez --delete: soubory, které jsou jen na serveru (např. pokladna), zůstanou.
       - name: Nahrání přes SFTP
         env:
-          SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
-          SFTP_PORT: ${{ secrets.SFTP_PORT }}
-          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
-          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_SERVER: sftp.vedos.hosting
+          SFTP_USERNAME: w1106279
+          SFTP_KEY: ${{ secrets.SFTP_KEY }}
           SFTP_DIR: ${{ vars.SFTP_DIR }}
         run: |
-          for v in SFTP_SERVER SFTP_USERNAME LFTP_PASSWORD SFTP_DIR; do
+          for v in SFTP_KEY SFTP_DIR; do
             [ -n "${!v}" ] || { echo "::error::Chybí $v (secret nebo variable v nastavení repa)"; exit 1; }
           done
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SFTP_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          echo "sftp.vedos.hosting ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2gP22QWdAvtCzhQKjUCZqq0PCFU/8gly82I4DxosoB" > ~/.ssh/known_hosts
           lftp -c "
-            set sftp:auto-confirm yes
+            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts'
             set net:timeout 30
             set net:max-retries 3
-            open --env-password -u \"$SFTP_USERNAME\" -p ${SFTP_PORT:-22} \"sftp://$SFTP_SERVER\"
+            open -u \"$SFTP_USERNAME,\" \"sftp://$SFTP_SERVER\"
             mirror --reverse --only-newer --no-perms --parallel=4 --verbose \
               --exclude '^\.git' --exclude '^\.github/' --exclude '^\.claude/' \
               ./ \"$SFTP_DIR\"
           "
+          rm -f ~/.ssh/deploy_key
