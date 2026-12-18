@@ -137,6 +137,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="/css/responsive.css" />
     <script src="main.js" defer></script>
+    <script src="js/holiday-hours.js" defer></script>
     <script src="js/opening-hours.js" defer></script>
   </head>
 
@@ -301,6 +302,8 @@
             <h2 class="section-title ig">Aktuality</h2>
             <p class="section-desc ig">Novinky a akce z Instagramu.</p>
           </div>
+          <!-- sváteční otevírací doba z js/holiday-hours.js, mimo svátky zůstává skrytá -->
+          <div class="holiday-card" data-holiday-hours data-holiday-popup hidden></div>
           <div class="social-wrap">
             <script src="https://elfsightcdn.com/platform.js" async></script>
             <div
