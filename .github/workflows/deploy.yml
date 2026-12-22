@@ -1,9 +1,16 @@
+# Po každém pushi do master nasadí web na VEDOS.hosting (SFTP s přihlášením klíčem).
+# V Settings → Secrets and variables → Actions:
+#   secret SFTP_KEY = soukromý klíč, jehož veřejná část je přidaná ve VEDOS panelu
+#   variable SFTP_DIR = složka webu na serveru
+# Otisk serveru je pevně daný (SHA256:G6oE5MpLDMdTPKVMsWbvQBeOqDLT3Xw7qkoEOYM85iY podle VEDOS),
+# při jiném klíči serveru se nasazení nepřipojí.
+# Soubory, které jsou jen na serveru (např. pokladna), zůstanou.
 name: Nasazení na web
 
 on:
   push:
     branches: [master]
-  workflow_dispatch:
+  workflow_dispatch: # ruční spuštění z karty Actions
 
 concurrency:
   group: deploy
@@ -15,12 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # celá historie kvůli datům posledních změn souborů (krok níže)
-          fetch-depth: 0
+          fetch-depth: 0 # celá historie: data souborů a porovnání s posledním nasazením
 
-      # Nahrávají se jen soubory změněné od minula (porovnává se datum),
-      # proto každý soubor dostane datum svého posledního commitu.
-      # Bez toho by se pokaždé nahrávalo všech ~650 MB fotek.
+      # Nahrávají se jen soubory novější než na serveru, proto každý soubor
+      # dostane datum svého posledního commitu. Soubory upravené na serveru
+      # později než v gitu se tak nepřepíšou.
       - name: Data souborů podle gitu
         run: |
           git ls-files -z | while IFS= read -r -d '' f; do
@@ -30,33 +36,21 @@ jobs:
       - name: Instalace lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      # Web běží na VEDOS.hosting, soubory se nahrávají přes SFTP s přihlášením klíčem.
-      # V Settings → Secrets and variables → Actions:
-      #   secret SFTP_KEY = soukromý klíč, jehož veřejná část je přidaná ve VEDOS panelu
-      #   variable SFTP_DIR = složka webu na serveru
-      # Otisk serveru je pevně daný (SHA256:G6oE5MpLDMdTPKVMsWbvQBeOqDLT3Xw7qkoEOYM85iY podle VEDOS),
-      # při jiném klíči serveru se nasazení nepřipojí.
-      # Bez --delete: soubory, které jsou jen na serveru (např. pokladna), zůstanou.
-      - name: Nahrání přes SFTP
+      # Nahraje změny a smaže jen soubory, které byly smazány v gitu (viz .github/deploy.sh).
+      # Soubory, které v gitu nikdy nebyly, na serveru zůstanou.
+      - name: Nasazení přes SFTP
         env:
-          SFTP_SERVER: sftp.vedos.hosting
-          SFTP_USERNAME: w1106279
+          FTP_URL: sftp://sftp.vedos.hosting
+          FTP_USER: "w1106279,"
           SFTP_KEY: ${{ secrets.SFTP_KEY }}
-          SFTP_DIR: ${{ vars.SFTP_DIR }}
+          TARGET: ${{ vars.SFTP_DIR }}
         run: |
-          for v in SFTP_KEY SFTP_DIR; do
-            [ -n "${!v}" ] || { echo "::error::Chybí $v (secret nebo variable v nastavení repa)"; exit 1; }
+          for v in SFTP_KEY TARGET; do
+            [ -n "${!v}" ] || { echo "::error::Chybí $v (secret SFTP_KEY nebo variable SFTP_DIR v nastavení repa)"; exit 1; }
           done
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SFTP_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           echo "sftp.vedos.hosting ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2gP22QWdAvtCzhQKjUCZqq0PCFU/8gly82I4DxosoB" > ~/.ssh/known_hosts
-          lftp -c "
-            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts'
-            set net:timeout 30
-            set net:max-retries 3
-            open -u \"$SFTP_USERNAME,\" \"sftp://$SFTP_SERVER\"
-            mirror --reverse --only-newer --no-perms --parallel=4 --verbose \
-              --exclude '^\.git' --exclude '^\.github/' --exclude '^\.claude/' \
-              ./ \"$SFTP_DIR\"
-          "
+          export LFTP_SETTINGS="set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts'"
+          bash .github/deploy.sh
           rm -f ~/.ssh/deploy_key
