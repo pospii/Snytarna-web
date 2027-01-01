@@ -1,0 +1,71 @@
+# Každé 3 hodiny stáhne poslední příspěvky z Instagramu (.github/scripts/instagram.mjs),
+# a když se něco změnilo, uloží je do repozitáře a spustí nasazení webu.
+# Token zůstává jen v GitHub secrets, do webu se nedostane.
+#
+# Settings → Secrets and variables → Actions → Secrets:
+#   IG_ACCESS_TOKEN  dlouhodobý token Instagram API (přihlášení přes Instagram,
+#                    oprávnění instagram_business_basic), obnovuje ho instagram-token.yml
+#   IG_USER_ID       ID profesionálního účtu na Instagramu (volitelné, jinak /me)
+# Dokud IG_ACCESS_TOKEN chybí, workflow nic nedělá a skončí úspěšně.
+name: Instagram
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch: # ruční spuštění z karty Actions
+
+permissions:
+  contents: write # commit nových příspěvků
+  actions: write # spuštění workflow Nasazení na web
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kontrola secrets
+        id: check
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "::notice::Secret IG_ACCESS_TOKEN není nastavený, na webu zůstává jen odkaz na Instagram."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.check.outputs.ready == 'true'
+        with:
+          ref: master
+
+      - name: Stažení příspěvků
+        if: steps.check.outputs.ready == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          npm ci --prefix .github/scripts --no-audit --no-fund
+          node .github/scripts/instagram.mjs .
+
+      - name: Uložení a nasazení
+        if: steps.check.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html data images/instagram 2>/dev/null || git add index.html
+          if git diff --cached --quiet; then
+            echo "Na Instagramu nic nového."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Instagram: nové příspěvky"
+          git pull --rebase origin master
+          git push origin HEAD:master
+          # push z GITHUB_TOKEN nasazení sám nespustí, proto ručně
+          gh workflow run deploy.yml --ref master

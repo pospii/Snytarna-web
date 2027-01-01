@@ -1,0 +1,50 @@
+# Jednou týdně obnoví dlouhodobý token Instagram API (platí 60 dní od obnovení)
+# a uloží ho zpět do secret IG_ACCESS_TOKEN.
+#
+# Potřebné secrets (Settings → Secrets and variables → Actions):
+#   IG_ACCESS_TOKEN    dlouhodobý token Instagram API (aspoň 24 h starý, neprošlý)
+#   GH_SECRETS_TOKEN   fine-grained personal access token GitHubu jen pro repozitář
+#                      Snytarna-web s oprávněním „Secrets: Read and write“
+#                      (výchozí GITHUB_TOKEN secrets měnit nesmí)
+# Dokud některý chybí, workflow nic nedělá a skončí úspěšně.
+name: Instagram token
+
+on:
+  schedule:
+    - cron: "41 4 * * 1" # pondělí 4:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-token
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obnovení tokenu
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$GH_TOKEN" ]; then
+            echo "::notice::Chybí secret IG_ACCESS_TOKEN nebo GH_SECRETS_TOKEN, token neobnovuji."
+            exit 0
+          fi
+          # token jde do požadavku přes soubor, aby nebyl vidět ve výpisu procesů
+          printf 'grant_type=ig_refresh_token&access_token=%s' "$IG_ACCESS_TOKEN" > "$RUNNER_TEMP/q"
+          resp=$(curl -sS -G --data "@$RUNNER_TEMP/q" https://graph.instagram.com/refresh_access_token) || {
+            rm -f "$RUNNER_TEMP/q"; echo "::warning::Instagram API je nedostupné, zkusím to příští týden."; exit 0; }
+          rm -f "$RUNNER_TEMP/q"
+          new=$(jq -r '.access_token // empty' <<<"$resp")
+          if [ -z "$new" ]; then
+            echo "::error::Token se nepodařilo obnovit: $(jq -c '.error // {} | {type, code, message}' <<<"$resp")"
+            exit 1
+          fi
+          echo "::add-mask::$new"
+          printf '%s' "$new" | gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+          days=$(( $(jq -r '.expires_in // 0' <<<"$resp") / 86400 ))
+          echo "Token obnoven, platí ještě $days dní."
