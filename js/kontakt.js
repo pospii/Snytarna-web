@@ -1,3 +1,21 @@
+// Mapa: iframe Google Maps vložíme až po kliknutí na „Zobrazit mapu“.
+document.addEventListener("DOMContentLoaded", () => {
+  const map = document.querySelector(".map-embed[data-map-src]");
+  const btn = map && map.querySelector("[data-map-load]");
+  if (!btn) return;
+
+  btn.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.title = "Mapa – Šnytárna";
+    iframe.src = map.dataset.mapSrc;
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    map.replaceChildren(iframe);
+    map.classList.add("is-loaded");
+    iframe.focus();
+  });
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#reservationForm");
   if (!form) return;

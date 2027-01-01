@@ -1,66 +1,68 @@
 /* =========================================================
-   Source Sans 3 – local WOFF2
+   Source Sans 3 – local WOFF2 (jen latinka a čeština)
+   font-display: optional = když písmo nestihne první vykreslení, zůstane
+   záložní a stránka neposkakuje (CLS); další stránky už ho mají v cache.
    ========================================================= */
 
 /* Regular */
 @font-face {
   font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3/SourceSans3-Regular.woff2") format("woff2");
+  src: url("/css/fonts/source-sans-3/SourceSans3-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* Italic (regular italic) */
 @font-face {
   font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3/SourceSans3-Italic.woff2") format("woff2");
+  src: url("/css/fonts/source-sans-3/SourceSans3-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* Medium */
 @font-face {
   font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3/SourceSans3-Medium.woff2") format("woff2");
+  src: url("/css/fonts/source-sans-3/SourceSans3-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* SemiBold */
 @font-face {
   font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3/SourceSans3-SemiBold.woff2") format("woff2");
+  src: url("/css/fonts/source-sans-3/SourceSans3-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* Bold */
 @font-face {
   font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3/SourceSans3-Bold.woff2") format("woff2");
+  src: url("/css/fonts/source-sans-3/SourceSans3-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* ExtraBold */
 @font-face {
   font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3/SourceSans3-ExtraBold.woff2") format("woff2");
+  src: url("/css/fonts/source-sans-3/SourceSans3-ExtraBold.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* Black */
 @font-face {
   font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3/SourceSans3-Black.woff2") format("woff2");
+  src: url("/css/fonts/source-sans-3/SourceSans3-Black.woff2") format("woff2");
   font-weight: 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }

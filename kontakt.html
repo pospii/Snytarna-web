@@ -23,7 +23,7 @@
       property="og:description"
       content="Otevírací doba, adresa, mapa a rezervace stolu v pivnici Šnytárna v centru Ostravy."
     />
-    <meta property="og:url" content="https://snytarna.cz/kontakt.html" />
+    <meta property="og:url" content="https://snytarna.cz/kontakt" />
     <meta property="og:site_name" content="Šnytárna" />
     <meta
       property="og:image"
@@ -64,13 +64,19 @@
     />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/icofont.min.css" />
-    <link rel="stylesheet" href="styles.css?v=2026-12-18" />
-    <link rel="stylesheet" href="/css/responsive.css" />
-    <script src="main.js" defer></script>
-    <script src="js/kontakt.js" defer></script>
-    <script src="js/holiday-hours.js" defer></script>
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Bold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="/css/fonts.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/icofont.min.css?v=2027-01-01" />
+    <link rel="stylesheet" href="styles.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/responsive.css?v=2027-01-01" />
+    <script src="main.js?v=2027-01-01" defer></script>
+    <script src="js/kontakt.js?v=2027-01-01" defer></script>
+    <script src="js/holiday-hours.js?v=2027-01-01" defer></script>
   </head>
 
   <body>
@@ -82,7 +88,8 @@
           <img
             src="images/snytarna-logo-nav.svg"
             alt="Šnytárna"
-            loading="lazy"
+            width="144"
+            height="50"
             decoding="async"
           />
         </a>
@@ -102,12 +109,12 @@
 
           <ul id="nav-menu" class="nav-list">
             <li><a class="nav-link" href="/">Úvod</a></li>
-            <li><a class="nav-link" href="/menu.html">Menu</a></li>
-            <li><a class="nav-link" href="/galerie.html">Galerie</a></li>
+            <li><a class="nav-link" href="/menu">Menu</a></li>
+            <li><a class="nav-link" href="/galerie">Galerie</a></li>
             <li>
               <a
                 class="nav-link is-active"
-                href="/kontakt.html"
+                href="/kontakt"
                 aria-current="page"
                 >Kontakt</a
               >
@@ -123,7 +130,7 @@
           >
             +420 725 724 242
           </a>
-          <a class="btn btn-primary" href="/kontakt.html">Rezervace</a>
+          <a class="btn btn-primary" href="/kontakt">Rezervace</a>
         </div>
       </div>
     </header>
@@ -246,6 +253,8 @@
               <img
                 src="images/venek-720.webp"
                 alt="Vstup do pivnice Šnytárna Ostrava"
+                width="360"
+                height="347"
                 loading="lazy"
                 decoding="async"
               />
@@ -262,14 +271,23 @@
           <h2 id="map-title" class="contact-h2 contact-h2--center">Mapa</h2>
         </div>
 
-        <div class="map-embed">
-          <iframe
-            title="Mapa – Šnytárna"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3755.924722462198!2d18.289616677259595!3d49.838817031212876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4713e3ef817d1847%3A0x84206e103d57ed17!2zxaBueXTDoXJuYSAtIFBsemXFiHNrw6EgcGl2bmljZQ!5e1!3m2!1scs!2scz!4v1770134258674!5m2!1scs!2scz"
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
+        <!-- Google Maps se načte až po kliknutí (rychlejší stránka, bez cookies Googlu předem) -->
+        <div class="map-embed" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3755.924722462198!2d18.289616677259595!3d49.838817031212876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4713e3ef817d1847%3A0x84206e103d57ed17!2zxaBueXTDoXJuYSAtIFBsemXFiHNrw6EgcGl2bmljZQ!5e1!3m2!1scs!2scz!4v1770134258674!5m2!1scs!2scz">
+          <div class="map-placeholder">
+            <p class="map-address">Sokolská třída 244/27, Moravská Ostrava</p>
+            <div class="map-actions">
+              <button class="btn btn-primary" type="button" data-map-load>
+                Zobrazit mapu
+              </button>
+              <a
+                class="btn btn-ghost"
+                href="https://www.google.com/maps?cid=9520730628288933143"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Otevřít v Mapách</a
+              >
+            </div>
+          </div>
         </div>
       </section>
 
@@ -442,6 +460,8 @@
             src="images/snytarna-logo-nav.svg"
             alt="Šnytárna logo"
             class="footer-logo"
+        width="140"
+        height="49"
             loading="lazy"
             decoding="async"
           />
@@ -450,23 +470,25 @@
             src="images/pilsner.webp"
             alt="Pilsner Urquell"
             class="footer-pilsner"
+        width="150"
+        height="106"
             loading="lazy"
             decoding="async"
           />
         </div>
 
         <div>
-          <h3 class="footer-title">Navigace</h3>
+          <h2 class="footer-title">Navigace</h2>
           <ul class="footer-links">
             <li><a href="/">Úvod</a></li>
-            <li><a href="/menu.html">Menu</a></li>
-            <li><a href="/galerie.html">Galerie</a></li>
-            <li><a href="/kontakt.html">Kontakt</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/galerie">Galerie</a></li>
+            <li><a href="/kontakt">Kontakt</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-title">Kontakt</h3>
+          <h2 class="footer-title">Kontakt</h2>
           <ul class="footer-links">
             <li><a href="tel:+420725724242">+420 725 724 242</a></li>
             <li>Sokolská tř. 244/27 Ostrava</li>
@@ -493,8 +515,8 @@
           </small>
         </div>
         <div class="footer-legal">
-          <a href="/navstevni-rad.html">Návštěvní řád</a>
-          <a href="/gdpr.html">GDPR</a>
+          <a href="/navstevni-rad">Návštěvní řád</a>
+          <a href="/gdpr">GDPR</a>
         </div>
       </div>
     </footer>

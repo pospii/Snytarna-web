@@ -20,7 +20,7 @@
       property="og:description"
       content="Mrkni na fotky interiéru, jídla a atmosféry pivnice Šnytárna v centru Ostravy."
     />
-    <meta property="og:url" content="https://snytarna.cz/galerie.html" />
+    <meta property="og:url" content="https://snytarna.cz/galerie" />
     <meta property="og:site_name" content="Šnytárna" />
     <meta
       property="og:image"
@@ -61,11 +61,17 @@
     />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/icofont.min.css" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="/css/responsive.css" />
-    <script src="main.js" defer></script>
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Bold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="/css/fonts.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/icofont.min.css?v=2027-01-01" />
+    <link rel="stylesheet" href="styles.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/responsive.css?v=2027-01-01" />
+    <script src="main.js?v=2027-01-01" defer></script>
   </head>
 
   <body>
@@ -76,7 +82,8 @@
           <img
             src="images/snytarna-logo-nav.svg"
             alt="Šnytárna"
-            loading="lazy"
+            width="144"
+            height="50"
             decoding="async"
           />
         </a>
@@ -96,16 +103,16 @@
 
           <ul id="nav-menu" class="nav-list">
             <li><a class="nav-link" href="/">Úvod</a></li>
-            <li><a class="nav-link" href="/menu.html">Menu</a></li>
+            <li><a class="nav-link" href="/menu">Menu</a></li>
             <li>
               <a
                 class="nav-link is-active"
-                href="/galerie.html"
+                href="/galerie"
                 aria-current="page"
                 >Galerie</a
               >
             </li>
-            <li><a class="nav-link" href="/kontakt.html">Kontakt</a></li>
+            <li><a class="nav-link" href="/kontakt">Kontakt</a></li>
           </ul>
         </nav>
 
@@ -118,7 +125,7 @@
             aria-label="Zavolat do Šnytárny"
             >+420 725 724 242</a
           >
-          <a class="btn btn-primary" href="/kontakt.html"
+          <a class="btn btn-primary" href="/kontakt"
             >Rezervace</a
           >
         </div>
@@ -144,10 +151,15 @@
               aria-label="Otevřít fotku 1"
             >
               <img
-                src="images/interier-nahled.webp"
+                src="images/galerie/interier-480.webp"
+                srcset="images/galerie/interier-480.webp 480w, images/galerie/interier-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – interiér 1"
-                loading="lazy"
-                decoding="async"
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
               />
             </button>
 
@@ -158,9 +170,13 @@
               aria-label="Otevřít fotku 2"
             >
               <img
-                src="images/pivo-nahled.webp"
+                src="images/galerie/pivo-480.webp"
+                srcset="images/galerie/pivo-480.webp 480w, images/galerie/pivo-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – pivo 1"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </button>
@@ -172,7 +188,11 @@
               aria-label="Otevřít fotku 3"
             >
               <img
-                src="images/krkovice-nahled.webp"
+                src="images/galerie/krkovice-480.webp"
+                srcset="images/galerie/krkovice-480.webp 480w, images/galerie/krkovice-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – krkovice"
                 loading="lazy"
                 decoding="async"
@@ -184,9 +204,13 @@
               aria-label="Otevřít fotku 4"
             >
               <img
-                src="images/zadni-nahled.webp"
+                src="images/galerie/zadni-480.webp"
+                srcset="images/galerie/zadni-480.webp 480w, images/galerie/zadni-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – interiér 2"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </button>
@@ -197,7 +221,11 @@
               aria-label="Otevřít fotku 5"
             >
               <img
-                src="images/koleno-nahled.webp"
+                src="images/galerie/koleno-480.webp"
+                srcset="images/galerie/koleno-480.webp 480w, images/galerie/koleno-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – koleno"
                 loading="lazy"
                 decoding="async"
@@ -211,9 +239,13 @@
               aria-label="Otevřít fotku 6"
             >
               <img
-                src="images/tatarak-nahled.webp"
+                src="images/galerie/tatarak-480.webp"
+                srcset="images/galerie/tatarak-480.webp 480w, images/galerie/tatarak-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – tatarák"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </button>
@@ -225,9 +257,13 @@
               aria-label="Otevřít fotku 7"
             >
               <img
-                src="images/pece-nahled.webp"
+                src="images/galerie/pece-480.webp"
+                srcset="images/galerie/pece-480.webp 480w, images/galerie/pece-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – čepování piva"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </button>
@@ -239,7 +275,11 @@
               aria-label="Otevřít fotku 8"
             >
               <img
-                src="images/zebra-nahled.webp"
+                src="images/galerie/zebra-480.webp"
+                srcset="images/galerie/zebra-480.webp 480w, images/galerie/zebra-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – žebra"
                 loading="lazy"
                 decoding="async"
@@ -253,7 +293,11 @@
               aria-label="Otevřít fotku 9"
             >
               <img
-                src="images/tlacenka-nahled.webp"
+                src="images/galerie/tlacenka-480.webp"
+                srcset="images/galerie/tlacenka-480.webp 480w, images/galerie/tlacenka-800.webp 800w"
+                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 980px) calc(50vw - 29px), 362px"
+                width="480"
+                height="320"
                 alt="Šnytárna – tlačenka"
                 loading="lazy"
                 decoding="async"
@@ -266,7 +310,7 @@
               Líbí se ti to? Stav se na pivo nebo si rezervuj stůl.
             </p>
             <div class="gallery-cta-actions">
-              <a class="btn btn-primary" href="/kontakt.html"
+              <a class="btn btn-primary" href="/kontakt"
                 >Rezervace</a
               >
               <a class="btn btn-ghost" href="tel:+420725724242">Zavolat</a>
@@ -291,6 +335,8 @@
         src="images/snytarna-logo-nav.svg"
         alt="Šnytárna logo"
         class="footer-logo"
+        width="140"
+        height="49"
         loading="lazy"
         decoding="async"
       />
@@ -299,23 +345,25 @@
         src="images/pilsner.webp"
         alt="Pilsner Urquell"
         class="footer-pilsner"
+        width="150"
+        height="106"
         loading="lazy"
         decoding="async"
       />
     </div>
 
     <div>
-      <h3 class="footer-title">Navigace</h3>
+      <h2 class="footer-title">Navigace</h2>
       <ul class="footer-links">
         <li><a href="/">Úvod</a></li>
-        <li><a href="/menu.html">Menu</a></li>
-        <li><a href="/galerie.html">Galerie</a></li>
-        <li><a href="/kontakt.html">Kontakt</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/galerie">Galerie</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
       </ul>
     </div>
 
     <div>
-      <h3 class="footer-title">Kontakt</h3>
+      <h2 class="footer-title">Kontakt</h2>
       <ul class="footer-links">
         <li><a href="tel:+420725724242">+420 725 724 242</a></li>
         <li>Sokolská tř. 244/27 Ostrava</li>
@@ -335,8 +383,8 @@
       </small>
     </div>
     <div class="footer-legal">
-      <a href="/navstevni-rad.html">Návštěvní řád</a>
-      <a href="/gdpr.html">GDPR</a>
+      <a href="/navstevni-rad">Návštěvní řád</a>
+      <a href="/gdpr">GDPR</a>
     </div>
   </div>
 </footer>

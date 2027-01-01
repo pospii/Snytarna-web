@@ -33,6 +33,15 @@ jobs:
             if [ -f "$f" ]; then touch -d "@$(git log -1 --format=%ct -- "$f")" "$f"; fi
           done
 
+      # CSS přímo do <head> každé stránky (.github/scripts/inline-css.mjs), takže
+      # vykreslení nečeká na žádný soubor se styly. Stránky pak dostanou aktuální
+      # datum, aby se nahrály vždy (vložené CSS se mění i se změnou styles.css).
+      - name: CSS do stránek
+        run: |
+          npm ci --prefix .github/scripts --no-audit --no-fund
+          node .github/scripts/inline-css.mjs .
+          touch ./*.html
+
       - name: Instalace lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 

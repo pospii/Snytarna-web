@@ -10,9 +10,15 @@
 
   <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
 
-  <link rel="stylesheet" href="/css/fonts.css" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Bold.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/css/fonts.css?v=2027-01-01" />
+  <link rel="stylesheet" href="styles.css?v=2027-01-01" />
+  <link rel="stylesheet" href="/css/responsive.css?v=2027-01-01" />
 </head>
 
 <body class="error-page">
@@ -33,7 +39,7 @@
 
       <div class="error-actions">
         <a href="/" class="btn btn-primary">Zpět na úvod</a>
-        <a href="/menu.html" class="btn btn-ghost">Zobrazit menu</a>
+        <a href="/menu" class="btn btn-ghost">Zobrazit menu</a>
       </div>
 
     </div>

@@ -88,7 +88,7 @@
           }
         ],
         "acceptsReservations": true,
-        "hasMenu": "https://snytarna.cz/menu.html",
+        "hasMenu": "https://snytarna.cz/menu",
         "sameAs": [
           "https://www.instagram.com/snytarna",
           "https://www.facebook.com/snytarna"
@@ -132,13 +132,19 @@
       fetchpriority="high"
     />
 
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/icofont.min.css" />
-    <link rel="stylesheet" href="styles.css?v=2026-12-18" />
-    <link rel="stylesheet" href="/css/responsive.css" />
-    <script src="main.js" defer></script>
-    <script src="js/holiday-hours.js" defer></script>
-    <script src="js/opening-hours.js?v=2026-12-18" defer></script>
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Bold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="/css/fonts.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/icofont.min.css?v=2027-01-01" />
+    <link rel="stylesheet" href="styles.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/responsive.css?v=2027-01-01" />
+    <script src="main.js?v=2027-01-01" defer></script>
+    <script src="js/holiday-hours.js?v=2027-01-01" defer></script>
+    <script src="js/opening-hours.js?v=2027-01-01" defer></script>
   </head>
 
   <body>
@@ -150,7 +156,8 @@
           <img
             src="images/snytarna-logo-nav.svg"
             alt="Šnytárna"
-            loading="lazy"
+            width="144"
+            height="50"
             decoding="async"
           />
         </a>
@@ -174,9 +181,9 @@
                 >Úvod</a
               >
             </li>
-            <li><a class="nav-link" href="/menu.html">Menu</a></li>
-            <li><a class="nav-link" href="/galerie.html">Galerie</a></li>
-            <li><a class="nav-link" href="/kontakt.html">Kontakt</a></li>
+            <li><a class="nav-link" href="/menu">Menu</a></li>
+            <li><a class="nav-link" href="/galerie">Galerie</a></li>
+            <li><a class="nav-link" href="/kontakt">Kontakt</a></li>
           </ul>
         </nav>
         <div class="nav-overlay" hidden></div>
@@ -188,7 +195,7 @@
           >
             +420 725 724 242
           </a>
-          <a class="btn btn-primary" href="/kontakt.html"
+          <a class="btn btn-primary" href="/kontakt"
             >Rezervace</a
           >
         </div>
@@ -204,6 +211,8 @@
                 class="hero-logo"
                 src="images/logo-snytarna.svg"
                 alt="Šnytárna"
+                width="600"
+                height="209"
                 loading="eager"
                 decoding="async"
               />
@@ -305,11 +314,13 @@
           <!-- sváteční otevírací doba z js/holiday-hours.js, mimo svátky zůstává skrytá -->
           <div class="holiday-card" data-holiday-hours data-holiday-popup hidden></div>
           <div class="social-wrap">
-            <script src="https://elfsightcdn.com/platform.js" async></script>
-            <div
-              class="elfsight-app-2fe8c3b5-cd7c-43c2-b160-4e1067cf73a7"
-              data-elfsight-app-lazy
-            ></div>
+          <!-- instagram:start (obsah generuje .github/scripts/instagram.mjs, ručně neupravovat) -->
+          <p class="ig-follow">
+            <a class="btn btn-secondary" href="https://www.instagram.com/snytarna/" target="_blank" rel="noopener noreferrer">
+              <i class="icofont-instagram" aria-hidden="true"></i> Sledujte nás na Instagramu
+            </a>
+          </p>
+          <!-- instagram:end -->
           </div>
         </div>
       </section>
@@ -336,10 +347,10 @@
             <p>Těšíme se na vaši návštěvu.</p>
 
             <div class="inline-actions">
-              <a class="btn btn-secondary" href="/galerie.html"
+              <a class="btn btn-secondary" href="/galerie"
                 >Mrknout do galerie</a
               >
-              <a class="btn btn-ghost" href="/kontakt.html">Najít nás</a>
+              <a class="btn btn-ghost" href="/kontakt">Najít nás</a>
             </div>
           </div>
 
@@ -368,12 +379,16 @@
                 <img
                   src="images/visa.webp"
                   alt="Visa"
+                  width="40"
+                  height="40"
                   loading="lazy"
                   decoding="async"
                 />
                 <img
                   src="images/mastercard.webp"
                   alt="Mastercard"
+                  width="33"
+                  height="40"
                   loading="lazy"
                   decoding="async"
                 />
@@ -393,6 +408,8 @@
                   <img
                     src="images/koureni.webp"
                     alt="Kouření zakázáno"
+                    width="84"
+                    height="40"
                     loading="lazy"
                     decoding="async"
                   />
@@ -404,6 +421,8 @@
                     src="images/zidlevesak.webp"
                     alt="Zákaz věšení bund na židle"
                     class="zidle"
+                    width="120"
+                    height="180"
                     loading="lazy"
                     decoding="async"
                   />
@@ -421,7 +440,7 @@
             <p class="cta-text">Zavolej nebo vyplň rezervaci.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="/kontakt.html"
+            <a class="btn btn-primary" href="/kontakt"
               >Rezervovat</a
             >
             <a class="btn btn-ghost" href="tel:+420725724242"
@@ -439,6 +458,8 @@
             src="images/snytarna-logo-nav.svg"
             alt="Šnytárna logo"
             class="footer-logo"
+        width="140"
+        height="49"
             loading="lazy"
             decoding="async"
           />
@@ -447,23 +468,25 @@
             src="images/pilsner.webp"
             alt="Pilsner Urquell"
             class="footer-pilsner"
+        width="150"
+        height="106"
             loading="lazy"
             decoding="async"
           />
         </div>
 
         <div>
-          <h3 class="footer-title">Navigace</h3>
+          <h2 class="footer-title">Navigace</h2>
           <ul class="footer-links">
             <li><a href="/">Úvod</a></li>
-            <li><a href="/menu.html">Menu</a></li>
-            <li><a href="/galerie.html">Galerie</a></li>
-            <li><a href="/kontakt.html">Kontakt</a></li>
+            <li><a href="/menu">Menu</a></li>
+            <li><a href="/galerie">Galerie</a></li>
+            <li><a href="/kontakt">Kontakt</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-title">Kontakt</h3>
+          <h2 class="footer-title">Kontakt</h2>
           <ul class="footer-links">
             <li><a href="tel:+420725724242">+420 725 724 242</a></li>
             <li>Sokolská tř. 244/27 Ostrava</li>
@@ -490,8 +513,8 @@
           </small>
         </div>
         <div class="footer-legal">
-          <a href="/navstevni-rad.html">Návštěvní řád</a>
-          <a href="/gdpr.html">GDPR</a>
+          <a href="/navstevni-rad">Návštěvní řád</a>
+          <a href="/gdpr">GDPR</a>
         </div>
       </div>
     </footer>

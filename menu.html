@@ -23,7 +23,7 @@
       property="og:description"
       content="Chuťovky k pivu, hlavní jídla a nápojový lístek v pivnici Šnytárna v centru Ostravy."
     />
-    <meta property="og:url" content="https://snytarna.cz/menu.html" />
+    <meta property="og:url" content="https://snytarna.cz/menu" />
     <meta property="og:site_name" content="Šnytárna" />
     <meta
       property="og:image"
@@ -64,12 +64,18 @@
     />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/icofont.min.css" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="/css/responsive.css" />
-    <script src="main.js" defer></script>
-    <script src="js/menu.js" defer></script>
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="/css/fonts/source-sans-3/SourceSans3-Bold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="/css/fonts.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/icofont.min.css?v=2027-01-01" />
+    <link rel="stylesheet" href="styles.css?v=2027-01-01" />
+    <link rel="stylesheet" href="/css/responsive.css?v=2027-01-01" />
+    <script src="main.js?v=2027-01-01" defer></script>
+    <script src="js/menu.js?v=2027-01-01" defer></script>
   </head>
 
   <body>
@@ -81,7 +87,8 @@
           <img
             src="images/snytarna-logo-nav.svg"
             alt="Šnytárna"
-            loading="lazy"
+            width="144"
+            height="50"
             decoding="async"
           />
         </a>
@@ -104,13 +111,13 @@
             <li>
               <a
                 class="nav-link is-active"
-                href="/menu.html"
+                href="/menu"
                 aria-current="page"
                 >Menu</a
               >
             </li>
-            <li><a class="nav-link" href="/galerie.html">Galerie</a></li>
-            <li><a class="nav-link" href="/kontakt.html">Kontakt</a></li>
+            <li><a class="nav-link" href="/galerie">Galerie</a></li>
+            <li><a class="nav-link" href="/kontakt">Kontakt</a></li>
           </ul>
         </nav>
         <div class="nav-overlay" hidden></div>
@@ -122,7 +129,7 @@
           >
             +420 725 724 242
           </a>
-          <a class="btn btn-primary" href="/kontakt.html"
+          <a class="btn btn-primary" href="/kontakt"
             >Rezervace</a
           >
         </div>
@@ -146,8 +153,6 @@
           <div class="food-grid">
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Nakládané tvarůžky"
               data-ings="s chlebem, plátky másla a cibulí"
               data-price="169 CZK"
@@ -159,6 +164,8 @@
                 class="food-thumb"
                 src="images/tvaruzky-icon.webp"
                 alt="Nakládané tvarůžky"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -166,7 +173,9 @@
                 <div class="food-topline">
                   <span class="food-weight">100g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Nakládané tvarůžky</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Nakládané tvarůžky</button>
+                    </h3>
                     <p class="food-ings">s chlebem, plátky másla a cibulí</p>
                   </div>
                   <span class="food-price">169 CZK</span>
@@ -176,8 +185,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Nakládaný hermelín"
               data-ings="s chlebem a zeleninou"
               data-price="169 CZK"
@@ -189,6 +196,8 @@
                 class="food-thumb"
                 src="images/hermelin-icon.webp"
                 alt="Nakládaný hermelín"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -196,7 +205,9 @@
                 <div class="food-topline">
                   <span class="food-weight">150g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Nakládaný hermelín</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Nakládaný hermelín</button>
+                    </h3>
                     <p class="food-ings">s chlebem a zeleninou</p>
                   </div>
                   <span class="food-price">169 CZK</span>
@@ -206,8 +217,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Třená niva"
               data-ings="s chlebem a cibulí"
               data-price="159 CZK"
@@ -219,7 +228,9 @@
                 <div class="food-topline">
                   <span class="food-weight">2 ks</span>
                   <div class="food-text">
-                    <h3 class="food-title">Třená niva</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Třená niva</button>
+                    </h3>
                     <p class="food-ings">s chlebem a cibulí</p>
                   </div>
                   <span class="food-price">159 CZK</span>
@@ -229,8 +240,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Nachos se sýrem"
               data-ings="česnekový dip"
               data-price="169 CZK"
@@ -242,6 +251,8 @@
                 class="food-thumb"
                 src="images/nachos-icon.webp"
                 alt="Nachos se sýrem"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -249,7 +260,9 @@
                 <div class="food-topline">
                   <span class="food-weight">1 ks</span>
                   <div class="food-text">
-                    <h3 class="food-title">Nachos se sýrem</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Nachos se sýrem</button>
+                    </h3>
                     <p class="food-ings">česnekový dip</p>
                   </div>
                   <span class="food-price">169 CZK</span>
@@ -259,8 +272,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Domácí tlačenka pana Brokeše"
               data-ings="s chlebem, cibulí a octem"
               data-price="159 CZK"
@@ -272,6 +283,8 @@
                 class="food-thumb"
                 src="images/tlacenka-icon.webp"
                 alt="Domácí tlačenka pana Brokeše"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -279,7 +292,9 @@
                 <div class="food-topline">
                   <span class="food-weight">150g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Domácí tlačenka pana Brokeše</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Domácí tlačenka pana Brokeše</button>
+                    </h3>
                     <p class="food-ings">s chlebem, cibulí a octem</p>
                   </div>
                   <span class="food-price">159 CZK</span>
@@ -289,8 +304,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Utopenec"
               data-ings="jalapeños, zelí, chléb"
               data-price="159 CZK"
@@ -302,7 +315,9 @@
                 <div class="food-topline">
                   <span class="food-weight">1 ks</span>
                   <div class="food-text">
-                    <h3 class="food-title">Utopenec</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Utopenec</button>
+                    </h3>
                     <p class="food-ings">jalapeños, zelí, chléb</p>
                   </div>
                   <span class="food-price">159 CZK</span>
@@ -312,8 +327,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Topinka s tvarůžky"
               data-ings=""
               data-price="129 CZK"
@@ -325,7 +338,9 @@
                 <div class="food-topline">
                   <span class="food-weight">1 ks</span>
                   <div class="food-text">
-                    <h3 class="food-title">Topinka s tvarůžky</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Topinka s tvarůžky</button>
+                    </h3>
                   </div>
                   <span class="food-price">129 CZK</span>
                 </div>
@@ -334,8 +349,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Topinka s volským okem"
               data-ings=""
               data-price="129 CZK"
@@ -347,7 +360,9 @@
                 <div class="food-topline">
                   <span class="food-weight">1 ks</span>
                   <div class="food-text">
-                    <h3 class="food-title">Topinka s volským okem</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Topinka s volským okem</button>
+                    </h3>
                   </div>
                   <span class="food-price">129 CZK</span>
                 </div>
@@ -356,8 +371,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Topinka s nivou"
               data-ings=""
               data-price="129 CZK"
@@ -369,7 +382,9 @@
                 <div class="food-topline">
                   <span class="food-weight">1 ks</span>
                   <div class="food-text">
-                    <h3 class="food-title">Topinka s nivou</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Topinka s nivou</button>
+                    </h3>
                   </div>
                   <span class="food-price">129 CZK</span>
                 </div>
@@ -378,8 +393,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Hranolky"
               data-ings="tatarská omáčka (nebo kečup)"
               data-price="139 CZK"
@@ -391,7 +404,9 @@
                 <div class="food-topline">
                   <span class="food-weight">150g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Hranolky</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Hranolky</button>
+                    </h3>
                     <p class="food-ings">tatarská omáčka (nebo kečup)</p>
                   </div>
                   <span class="food-price">139 CZK</span>
@@ -401,8 +416,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Cyrilovy brambůrky solené"
               data-ings=""
               data-price="39 CZK"
@@ -414,7 +427,9 @@
                 <div class="food-topline">
                   <span class="food-weight">100g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Cyrilovy brambůrky solené</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Cyrilovy brambůrky solené</button>
+                    </h3>
                   </div>
                   <span class="food-price">39 CZK</span>
                 </div>
@@ -423,8 +438,6 @@
 
             <article
               class="food-item food-item--no-thumb"
-              role="button"
-              tabindex="0"
               data-title="Tyčinky Havlík se sýrem a solí"
               data-ings=""
               data-price="39 CZK"
@@ -436,7 +449,9 @@
                 <div class="food-topline">
                   <span class="food-weight">90g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Tyčinky Havlík se sýrem a solí</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Tyčinky Havlík se sýrem a solí</button>
+                    </h3>
                   </div>
                   <span class="food-price">39 CZK</span>
                 </div>
@@ -455,8 +470,6 @@
           <div class="food-grid">
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Grilovaná královská vepřová žebra"
               data-ings="jalapeños, chléb"
               data-price="339 CZK"
@@ -468,6 +481,8 @@
                 class="food-thumb"
                 src="images/zebra-icon.webp"
                 alt="Grilovaná královská vepřová žebra"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -476,7 +491,7 @@
                   <span class="food-weight">400g</span>
                   <div class="food-text">
                     <h3 class="food-title">
-                      Grilovaná královská vepřová žebra
+                      <button class="food-open" type="button">Grilovaná královská vepřová žebra</button>
                     </h3>
                     <p class="food-ings">jalapeños, chléb</p>
                   </div>
@@ -487,8 +502,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Hovězí tatarák"
               data-ings="jalapeños, topinka, obloha"
               data-price="339 CZK"
@@ -500,6 +513,8 @@
                 class="food-thumb"
                 src="images/tatarak-icon.webp"
                 alt="Hovězí tatarák"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -507,7 +522,9 @@
                 <div class="food-topline">
                   <span class="food-weight">175g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Hovězí tatarák</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Hovězí tatarák</button>
+                    </h3>
                     <p class="food-ings">jalapeños, topinka, obloha</p>
                   </div>
                   <span class="food-price">339 CZK</span>
@@ -517,8 +534,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Smažený vepřový řízek"
               data-ings="na přepuštěném másle, hranolky, majonéza, okurek"
               data-price="299 CZK"
@@ -530,6 +545,8 @@
                 class="food-thumb"
                 src="images/rizek-icon.webp"
                 alt="Smažený vepřový řízek"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -537,7 +554,9 @@
                 <div class="food-topline">
                   <span class="food-weight">220g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Smažený vepřový řízek</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Smažený vepřový řízek</button>
+                    </h3>
                     <p class="food-ings">
                       na přepuštěném másle, hranolky, majonéza, okurek
                     </p>
@@ -549,8 +568,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Vepřová krkovice"
               data-ings="pepřová omáčka, chléb"
               data-price="299 CZK"
@@ -562,6 +579,8 @@
                 class="food-thumb"
                 src="images/krkovice-icon.webp"
                 alt="Vepřová krkovice"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -569,7 +588,9 @@
                 <div class="food-topline">
                   <span class="food-weight">350g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Vepřová krkovice</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Vepřová krkovice</button>
+                    </h3>
                     <p class="food-ings">pepřová omáčka, chléb</p>
                   </div>
                   <span class="food-price">299 CZK</span>
@@ -579,8 +600,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Grilovaná BBQ křídla"
               data-ings="v sezamu, Coleslaw, chléb"
               data-price="289 CZK"
@@ -592,6 +611,8 @@
                 class="food-thumb"
                 src="images/kridla-icon.webp"
                 alt="Grilovaná spicy BBQ křídla"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -599,7 +620,9 @@
                 <div class="food-topline">
                   <span class="food-weight">150g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Grilovaná BBQ křídla</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Grilovaná BBQ křídla</button>
+                    </h3>
                     <p class="food-ings">v sezamu, Coleslaw, chléb</p>
                   </div>
                   <span class="food-price">289 CZK</span>
@@ -609,8 +632,6 @@
 
             <article
               class="food-item"
-              role="button"
-              tabindex="0"
               data-title="Smažený sýr"
               data-ings="hranolky, tatarská omáčka"
               data-price="259 CZK"
@@ -622,6 +643,8 @@
                 class="food-thumb"
                 src="images/smazak-icon.webp"
                 alt="Smažený sýr"
+                width="80"
+                height="80"
                 loading="lazy"
                 decoding="async"
               />
@@ -629,7 +652,9 @@
                 <div class="food-topline">
                   <span class="food-weight">150g</span>
                   <div class="food-text">
-                    <h3 class="food-title">Smažený sýr</h3>
+                    <h3 class="food-title">
+                      <button class="food-open" type="button">Smažený sýr</button>
+                    </h3>
                     <p class="food-ings">hranolky, tatarská omáčka</p>
                   </div>
                   <span class="food-price">259 CZK</span>
@@ -786,6 +811,8 @@
         src="images/snytarna-logo-nav.svg"
         alt="Šnytárna logo"
         class="footer-logo"
+        width="140"
+        height="49"
         loading="lazy"
         decoding="async"
       />
@@ -794,23 +821,25 @@
         src="images/pilsner.webp"
         alt="Pilsner Urquell"
         class="footer-pilsner"
+        width="150"
+        height="106"
         loading="lazy"
         decoding="async"
       />
     </div>
 
     <div>
-      <h3 class="footer-title">Navigace</h3>
+      <h2 class="footer-title">Navigace</h2>
       <ul class="footer-links">
         <li><a href="/">Úvod</a></li>
-        <li><a href="/menu.html">Menu</a></li>
-        <li><a href="/galerie.html">Galerie</a></li>
-        <li><a href="/kontakt.html">Kontakt</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/galerie">Galerie</a></li>
+        <li><a href="/kontakt">Kontakt</a></li>
       </ul>
     </div>
 
     <div>
-      <h3 class="footer-title">Kontakt</h3>
+      <h2 class="footer-title">Kontakt</h2>
       <ul class="footer-links">
         <li><a href="tel:+420725724242">+420 725 724 242</a></li>
         <li>Sokolská tř. 244/27 Ostrava</li>
@@ -830,8 +859,8 @@
       </small>
     </div>
     <div class="footer-legal">
-      <a href="/navstevni-rad.html">Návštěvní řád</a>
-      <a href="/gdpr.html">GDPR</a>
+      <a href="/navstevni-rad">Návštěvní řád</a>
+      <a href="/gdpr">GDPR</a>
     </div>
   </div>
 </footer>
@@ -850,7 +879,7 @@
     </button>
 
     <div class="menu-modal__media">
-      <img id="menuModalImg" src="" alt="" />
+      <img id="menuModalImg" alt="" />
     </div>
 
     <div class="menu-modal__content">

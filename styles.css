@@ -258,8 +258,8 @@ a:hover {
     border: 1px solid var(--line);
     background:
         linear-gradient(to bottom, rgba(255, 255, 255, .08), rgba(31, 26, 22, .55)),
-        image-set(url("images/hero-1920.webp") type("image/webp"),
-            url("images/hero-1920.jpg") type("image/jpeg")) center/cover no-repeat;
+        image-set(url("/images/hero-1920.webp") type("image/webp"),
+            url("/images/hero-1920.jpg") type("image/jpeg")) center/cover no-repeat;
     min-height: clamp(360px, 55vh, 520px);
     box-shadow: var(--shadow-soft);
     overflow: hidden;
@@ -409,15 +409,15 @@ a:hover {
 }
 
 .feature-media--beer {
-    --img: url("/images/pece-nahled.webp");
+    --img: url("/images/galerie/pece-800.webp");
 }
 
 .feature-media--food {
-    --img: url("/images/koleno-nahled.webp");
+    --img: url("/images/galerie/koleno-800.webp");
 }
 
 .feature-media--events {
-    --img: url("/images/interier-nahled.webp");
+    --img: url("/images/galerie/interier-800.webp");
 }
 
 
@@ -497,6 +497,60 @@ a:hover {
     margin: 22px auto 0;
 }
 
+/* Příspěvky z Instagramu (.github/scripts/instagram.mjs) */
+.ig-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.ig-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-tiny);
+}
+
+.ig-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 280ms ease;
+}
+
+.ig-item:hover img,
+.ig-item:focus-visible img {
+    transform: scale(1.03);
+}
+
+.ig-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(31, 26, 22, .78);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ig-follow {
+    margin: 18px 0 0;
+    text-align: center;
+}
+
+.ig-follow .icofont-instagram {
+    margin-right: 6px;
+}
+
 
 .split {
     display: grid;
@@ -523,7 +577,7 @@ a:hover {
     border: 1px solid var(--line);
     background:
 
-        url("images/cepovani-onas.webp") center/cover no-repeat;
+        url("/images/cepovani-onas.webp") center/cover no-repeat;
     min-height: 360px;
     box-shadow: var(--shadow-soft);
 }
@@ -1008,13 +1062,35 @@ a:hover {
     line-height: 1.65;
 }
 
-.food-item[role="button"] {
+.food-item {
+    position: relative;
     cursor: pointer;
 }
 
-.food-item[role="button"]:focus {
+/* tlačítko v názvu jídla; ::after ho roztáhne přes celou položku */
+.food-open {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.food-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.food-open:focus {
     outline: none;
-    box-shadow: 0 0 0 4px rgba(184, 131, 47, 0.14);
+}
+
+.food-item:has(.food-open:focus-visible) {
+    box-shadow: 0 0 0 4px rgba(184, 131, 47, 0.35);
     border-radius: 16px;
 }
 
@@ -1376,11 +1452,45 @@ a:hover {
     border-top: 1px solid var(--line);
 }
 
+/* pevná výška, aby se po načtení mapy nic neposunulo */
+.map-embed {
+    height: 420px;
+    background: var(--muted);
+}
+
 .map-embed iframe {
     width: 100%;
-    height: 420px;
+    height: 100%;
     border: 0;
     display: block;
+}
+
+.map-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(184, 131, 47, .16), transparent 55%),
+        var(--muted);
+}
+
+.map-address {
+    margin: 0;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+}
+
+.map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
 
 
@@ -1725,8 +1835,10 @@ a:hover {
     border-bottom: 0;
 }
 
-.holiday-list .is-past {
-    opacity: .45;
+/* minulé dny ztlumené, ale s kontrastem aspoň 4,5 : 1 */
+.holiday-list .is-past,
+.holiday-list .is-past dd {
+    color: #6b6158;
 }
 
 .holiday-list .is-today dt::after {

@@ -60,23 +60,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "";
 
     // vyčisti src (ať se to zbytečně nedrží)
-    imgEl.src = "";
+    imgEl.removeAttribute("src");
     imgEl.alt = "";
 
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  // otevření na klik
-  document.querySelectorAll(".food-item[role='button']").forEach((item) => {
-    item.addEventListener("click", () => openModal(item));
-
-    // otevření na Enter/Space
-    item.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openModal(item);
-      }
-    });
+  // otevření tlačítkem v názvu jídla (roztažené přes celou položku, Enter/mezerník umí samo)
+  document.querySelectorAll(".food-item .food-open").forEach((btn) => {
+    const item = btn.closest(".food-item");
+    btn.addEventListener("click", () => openModal(item));
   });
 
   // zavření tlačítkem a kliknutím mimo
