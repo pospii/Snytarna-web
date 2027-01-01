@@ -1,5 +1,5 @@
 Site: Šnytárna – Plzeňská pivnice v Ostravě
-Author: POSPI (https://pospiweb.cz)
+Author: POSPI (https://netwio.cz)
 Location: Ostrava, Czech Republic
 
 Technology:
